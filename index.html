@@ -1,1 +1,177 @@
-준비 중
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>주도주 자동 선별 2026-12-02 15:35</title>
+<style>
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;margin:0;background:#f5f6f8;color:#222}
+header{background:#1f2a44;color:#fff;padding:14px 18px}
+header h1{font-size:18px;margin:0}
+header p{margin:4px 0 0;font-size:12px;opacity:.8}
+main{padding:14px;max-width:960px;margin:0 auto}
+section{background:#fff;border-radius:10px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:15px;margin:0 0 10px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.btns button{border:1px solid #c9ced8;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:12px}
+.btns button.on{background:#1f2a44;color:#fff;border-color:#1f2a44}
+.btns span{font-size:12px;color:#666}
+.card{border:1px solid #e3e6ec;border-radius:8px;padding:10px;margin-bottom:8px}
+.card b{font-size:14px}
+.row{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:4px}
+.lbl{width:64px;color:#666}
+.bar{flex:1;height:10px;background:#eef0f4;border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#d6336c}
+.bar.blue i{background:#1c7ed6}
+.val{width:110px;text-align:right}
+.hint{font-size:11px;color:#888;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid #eceef2;text-align:right}
+th:first-child,td:first-child{text-align:left}
+tr.theme{cursor:pointer}
+tr.theme:hover{background:#f7f9fc}
+.up{color:#d6336c}.down{color:#1c7ed6}
+.badge{display:inline-block;padding:1px 6px;border-radius:8px;font-size:11px;color:#fff}
+.b-lead{background:#d6336c}.b-sub{background:#f08c00}
+tr.members{display:none}
+tr.members.open{display:table-row}
+tr.members td{background:#fafbfc;padding:10px}
+</style></head>
+<body>
+<header><h1>주도주 자동 선별</h1><p>실행 시각 2026-12-02 15:35</p></header>
+<main>
+<section>
+  <h2>▣ 최종 후보</h2>
+  <div class="btns" id="candBtns"></div>
+  <div id="cands"></div>
+</section>
+<section>
+  <h2>▣ 테마별 정리</h2>
+  <div class="btns" id="themeBasis"></div>
+  <div class="btns" id="themeSortBtns"></div>
+  <div class="btns" id="memBtns"></div>
+  <table>
+    <thead><tr><th>테마</th><th>평균 등락률</th><th>거래대금 합계</th><th>후보</th><th>대장주</th></tr></thead>
+    <tbody id="themes"></tbody>
+  </table>
+  <div class="hint">테마를 누르면 구성 종목이 펼쳐집니다. 거래대금 0인 종목은 제외되었습니다.</div>
+</section>
+</main>
+<script>
+const DATA = {"updated": "2026-12-02 15:35", "candidates": [{"name": "대원전선", "code": "006340", "rt": 29.95, "amt": 298842.0, "cap": 864100.0, "level": 9370.0}], "themes": [{"name": "전력설비", "cand_sum": 298842.0, "total_sum": 1841266.0, "avg_rt": 12.712, "leader": "선도전기", "cands": [{"name": "대원전선", "role": "주도주"}], "members": [{"name": "선도전기", "rt": 30.0, "amt": 14293.0, "role": "대장주"}, {"name": "대원전선", "rt": 29.95, "amt": 298864.0, "role": "주도주"}, {"name": "KBI메탈", "rt": 29.85, "amt": 47140.0, "role": "주도주"}, {"name": "비츠로테크", "rt": 26.32, "amt": 74168.0, "role": ""}, {"name": "서남", "rt": 24.93, "amt": 5765.0, "role": ""}, {"name": "세명전기", "rt": 13.96, "amt": 30125.0, "role": ""}, {"name": "LS", "rt": 12.37, "amt": 96807.0, "role": ""}, {"name": "티씨머티리얼즈", "rt": 10.08, "amt": 15188.0, "role": ""}, {"name": "산일전기", "rt": 9.63, "amt": 209925.0, "role": ""}, {"name": "가온전선", "rt": 8.28, "amt": 222266.0, "role": ""}, {"name": "제룡산업", "rt": 8.2, "amt": 22475.0, "role": ""}, {"name": "서전기전", "rt": 7.99, "amt": 2192.0, "role": ""}, {"name": "LS ELECTRIC", "rt": 7.29, "amt": 305480.0, "role": "주도주"}, {"name": "효성중공업", "rt": 6.55, "amt": 260626.0, "role": ""}, {"name": "일진전기", "rt": 6.2, "amt": 79598.0, "role": ""}, {"name": "바이오스마트", "rt": 5.39, "amt": 348.0, "role": ""}, {"name": "제일일렉트릭", "rt": 5.27, "amt": 18072.0, "role": ""}, {"name": "LS에코에너지", "rt": 4.71, "amt": 17970.0, "role": ""}, {"name": "대한전선", "rt": 4.38, "amt": 115428.0, "role": ""}, {"name": "보성파워텍", "rt": 2.89, "amt": 4536.0, "role": ""}]}, {"name": "전선", "cand_sum": 298842.0, "total_sum": 880937.0, "avg_rt": 11.99125, "leader": "대원전선", "cands": [{"name": "대원전선", "role": "대장주"}], "members": [{"name": "대원전선", "rt": 29.95, "amt": 298866.0, "role": "대장주"}, {"name": "KBI메탈", "rt": 29.85, "amt": 47140.0, "role": "주도주"}, {"name": "LS", "rt": 12.64, "amt": 96844.0, "role": "주도주"}, {"name": "가온전선", "rt": 8.48, "amt": 222288.0, "role": ""}, {"name": "일진전기", "rt": 5.86, "amt": 79621.0, "role": ""}, {"name": "LS에코에너지", "rt": 4.58, "amt": 17978.0, "role": ""}, {"name": "대한전선", "rt": 4.38, "amt": 115429.0, "role": ""}, {"name": "LS마린솔루션", "rt": 0.19, "amt": 2771.0, "role": ""}]}, {"name": "철도", "cand_sum": 298842.0, "total_sum": 478683.0, "avg_rt": 6.053, "leader": "선도전기", "cands": [{"name": "대원전선", "role": "주도주"}], "members": [{"name": "선도전기", "rt": 30.0, "amt": 14293.0, "role": "대장주"}, {"name": "대원전선", "rt": 29.95, "amt": 298866.0, "role": "주도주"}, {"name": "비츠로테크", "rt": 26.32, "amt": 74201.0, "role": "주도주"}, {"name": "세명전기", "rt": 13.96, "amt": 30125.0, "role": ""}, {"name": "대양전기공업", "rt": 3.59, "amt": 459.0, "role": ""}, {"name": "제룡전기", "rt": 2.3, "amt": 29939.0, "role": ""}, {"name": "한국종합기술", "rt": 1.89, "amt": 25.0, "role": ""}, {"name": "하이록코리아", "rt": 1.63, "amt": 548.0, "role": ""}, {"name": "현대로템", "rt": 1.63, "amt": 28552.0, "role": ""}, {"name": "동일제강", "rt": 1.58, "amt": 22.0, "role": ""}, {"name": "피앤씨테크", "rt": 1.43, "amt": 106.0, "role": ""}, {"name": "유신", "rt": 1.37, "amt": 687.0, "role": ""}, {"name": "동아지질", "rt": 1.33, "amt": 100.0, "role": ""}, {"name": "특수건설", "rt": 1.21, "amt": 44.0, "role": ""}, {"name": "서한", "rt": 1.19, "amt": 148.0, "role": ""}, {"name": "알루코", "rt": 0.94, "amt": 252.0, "role": ""}, {"name": "서암기계공업", "rt": 0.36, "amt": 25.0, "role": ""}, {"name": "삼일씨엔에스", "rt": 0.24, "amt": 55.0, "role": ""}, {"name": "HDC랩스", "rt": 0.14, "amt": 26.0, "role": ""}, {"name": "삼현철강", "rt": 0.0, "amt": 210.0, "role": ""}]}]};
+const S = {candSort:'amt', basis:'cand', themeSort:'amt', memSort:'amt'};
+const OPEN = new Set();
+
+function mk(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  return e;
+}
+function fmtAmt(v){ return Math.round(v/100).toLocaleString('ko-KR') + '억'; }
+function fmtRt(v){ return (v>=0?'+':'') + Number(v).toFixed(2) + '%'; }
+function upDown(v){ return v>=0 ? 'up' : 'down'; }
+function btn(label, on, fn){ const b = mk('button', on?'on':'', label); b.onclick = fn; return b; }
+function bar(v, max, color){
+  const w = mk('div', 'bar' + (color ? ' ' + color : ''));
+  const i = mk('i');
+  i.style.width = (max > 0 ? Math.min(100, Math.abs(v) / max * 100) : 0) + '%';
+  w.appendChild(i);
+  return w;
+}
+function row(label, v, max, color, valText, valCls){
+  const r = mk('div', 'row');
+  r.appendChild(mk('span', 'lbl', label));
+  r.appendChild(bar(v, max, color));
+  r.appendChild(mk('span', 'val ' + (valCls||''), valText));
+  return r;
+}
+
+function renderButtons(){
+  const cb = document.getElementById('candBtns'); cb.innerHTML = '';
+  cb.appendChild(mk('span', '', '정렬:'));
+  cb.appendChild(btn('거래대금순', S.candSort==='amt', () => { S.candSort='amt'; renderAll(); }));
+  cb.appendChild(btn('등락률순', S.candSort==='rt', () => { S.candSort='rt'; renderAll(); }));
+
+  const tb = document.getElementById('themeBasis'); tb.innerHTML = '';
+  tb.appendChild(mk('span', '', '합계 기준:'));
+  tb.appendChild(btn('후보 합계 (기본)', S.basis==='cand', () => { S.basis='cand'; renderAll(); }));
+  tb.appendChild(btn('테마 전체 합계', S.basis==='total', () => { S.basis='total'; renderAll(); }));
+
+  const ts = document.getElementById('themeSortBtns'); ts.innerHTML = '';
+  ts.appendChild(mk('span', '', '테마 정렬:'));
+  ts.appendChild(btn('거래대금순', S.themeSort==='amt', () => { S.themeSort='amt'; renderAll(); }));
+  ts.appendChild(btn('등락률순', S.themeSort==='rt', () => { S.themeSort='rt'; renderAll(); }));
+
+  const mb = document.getElementById('memBtns'); mb.innerHTML = '';
+  mb.appendChild(mk('span', '', '종목 정렬:'));
+  mb.appendChild(btn('거래대금순', S.memSort==='amt', () => { S.memSort='amt'; renderAll(); }));
+  mb.appendChild(btn('등락률순', S.memSort==='rt', () => { S.memSort='rt'; renderAll(); }));
+}
+
+function renderCands(){
+  const box = document.getElementById('cands'); box.innerHTML = '';
+  const list = DATA.candidates.slice().sort((a,b) => S.candSort==='rt' ? b.rt-a.rt : b.amt-a.amt);
+  if (!list.length){ box.appendChild(mk('div', '', '없음')); return; }
+  const maxAmt = Math.max(1, ...list.map(c => c.amt));
+  const maxRt = Math.max(1, ...list.map(c => Math.abs(c.rt)));
+  list.forEach(c => {
+    const card = mk('div', 'card');
+    card.appendChild(mk('b', '', c.name));
+    card.appendChild(row('등락률', c.rt, maxRt, '', fmtRt(c.rt), upDown(c.rt)));
+    card.appendChild(row('거래대금', c.amt, maxAmt, 'blue', fmtAmt(c.amt), ''));
+    const lv = (c.level !== null && c.level !== undefined) ? Math.round(c.level).toLocaleString('ko-KR') : '-';
+    const cap = c.cap ? fmtAmt(c.cap) : '-';
+    card.appendChild(mk('div', 'hint', '돌파 기준 ' + lv + ' · 시가총액 ' + cap));
+    box.appendChild(card);
+  });
+}
+
+function memberTable(t){
+  const sorted = t.members.slice().sort((a,b) => S.memSort==='rt' ? b.rt-a.rt : b.amt-a.amt);
+  const table = mk('table');
+  const thead = mk('thead'); const hr = mk('tr');
+  ['종목','등락률','거래대금','역할'].forEach(h => hr.appendChild(mk('th', '', h)));
+  thead.appendChild(hr); table.appendChild(thead);
+  const tbody = mk('tbody');
+  sorted.forEach(m => {
+    const r = mk('tr');
+    r.appendChild(mk('td', '', m.name));
+    r.appendChild(mk('td', upDown(m.rt), fmtRt(m.rt)));
+    r.appendChild(mk('td', '', fmtAmt(m.amt)));
+    const rc = mk('td', '');
+    if (m.role) rc.appendChild(mk('span', 'badge ' + (m.role==='대장주' ? 'b-lead' : 'b-sub'), m.role));
+    r.appendChild(rc);
+    tbody.appendChild(r);
+  });
+  table.appendChild(tbody);
+  return table;
+}
+
+function renderThemes(){
+  const tb = document.getElementById('themes'); tb.innerHTML = '';
+  const sumOf = t => S.basis==='cand' ? t.cand_sum : t.total_sum;
+  const list = DATA.themes.slice().sort((a,b) => S.themeSort==='rt' ? b.avg_rt-a.avg_rt : sumOf(b)-sumOf(a));
+  if (!list.length){
+    const r = mk('tr'); const td = mk('td', '', '없음'); td.colSpan = 5; r.appendChild(td); tb.appendChild(r); return;
+  }
+  list.forEach(t => {
+    const tr = mk('tr', 'theme');
+    tr.appendChild(mk('td', '', t.name));
+    tr.appendChild(mk('td', upDown(t.avg_rt), fmtRt(t.avg_rt)));
+    tr.appendChild(mk('td', '', fmtAmt(sumOf(t))));
+    tr.appendChild(mk('td', '', t.cands.map(c => c.name).join(', ')));
+    tr.appendChild(mk('td', '', t.leader));
+    const mtr = mk('tr', 'members' + (OPEN.has(t.name) ? ' open' : ''));
+    const td = mk('td'); td.colSpan = 5; td.appendChild(memberTable(t)); mtr.appendChild(td);
+    tr.onclick = () => {
+      if (OPEN.has(t.name)) OPEN.delete(t.name); else OPEN.add(t.name);
+      mtr.classList.toggle('open');
+    };
+    tb.appendChild(tr); tb.appendChild(mtr);
+  });
+}
+
+function renderAll(){ renderButtons(); renderCands(); renderThemes(); }
+renderAll();
+</script>
+</body></html>
