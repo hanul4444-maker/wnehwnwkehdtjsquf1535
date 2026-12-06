@@ -2,227 +2,28 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>주도주 자동 선별 2026-12-04 15:35</title>
+<title>주도주 · 수급 카드</title>
 <style>
-html{font-size:16px}
-body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;margin:0;background:#f5f6f8;color:#1d2330;line-height:1.5}
-header{background:#1f2a44;color:#fff;padding:18px 20px}
-header h1{font-size:22px;margin:0}
-header p{margin:6px 0 0;font-size:15px;opacity:.9}
-main{padding:16px;max-width:1000px;margin:0 auto}
-section{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-h2{font-size:20px;margin:0 0 12px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
-.btns button{border:1px solid #c9ced8;background:#fff;border-radius:18px;padding:8px 14px;cursor:pointer;font-size:15px;color:#1d2330}
-.btns button.on{background:#1f2a44;color:#fff;border-color:#1f2a44}
-.btns span{font-size:15px;color:#444;font-weight:700;margin-right:2px}
-.legend{font-size:15px;color:#444;margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap}
-.legend b{font-weight:700}
-.card{border:1px solid #e1e5ec;border-radius:12px;padding:16px;margin-bottom:12px}
-.chead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.cname{font-size:22px;font-weight:700}
-.ranks{display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:#eef2f8;color:#1f2a44;border-radius:12px;padding:3px 10px;font-size:15px;font-weight:700}
-.trow{display:flex;align-items:flex-start;gap:8px;margin:8px 0;flex-wrap:wrap}
-.badge{display:inline-block;padding:3px 10px;border-radius:10px;font-size:15px;font-weight:700;color:#fff;white-space:nowrap}
-.b-lead{background:#e03131}
-.b-sub{background:#f08c00}
-.tchip{background:#f4f5f7;border:1px solid #e3e6ec;border-radius:10px;padding:2px 10px;font-size:15px}
-.tnone{color:#999;font-size:15px;padding-top:2px}
-.metric{display:flex;align-items:center;gap:10px;margin-top:12px}
-.mlabel{width:84px;color:#444;font-weight:700;font-size:16px}
-.bar{flex:1;height:14px;background:#eef0f4;border-radius:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:#e03131;border-radius:7px}
-.bar.blue i{background:#1c7ed6}
-.mval{width:120px;text-align:right;font-size:19px;font-weight:700}
-.up{color:#e03131}
-.down{color:#1c7ed6}
-.cfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed #d9dee7;font-size:16px;color:#333}
-.cfoot b{font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{padding:10px 8px;border-bottom:1px solid #eceef2;text-align:right}
-th{font-size:15px;color:#333;background:#f7f9fc}
-th:first-child,td:first-child{text-align:left}
-tr.theme{cursor:pointer}
-tr.theme:hover{background:#f7f9fc}
-tr.members{display:none}
-tr.members.open{display:table-row}
-tr.members td{background:#fafbfc;padding:12px}
-tr.members table{font-size:15px}
-.hint{font-size:15px;color:#555;margin-top:10px}
-.empty{font-size:16px;color:#666;padding:10px 0}
-@media (max-width:600px){
-  .mval{width:92px;font-size:17px}
-  .mlabel{width:68px;font-size:15px}
-  .cname{font-size:20px}
-}
+html,body{margin:0;height:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f5f6f8}
+.tabs{display:flex;gap:0;background:#1f2a44;position:sticky;top:0;z-index:2}
+.tabs button{flex:1;border:0;background:transparent;color:#cfd6e4;padding:14px 0;font-size:17px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:#fff;border-bottom-color:#fff}
+.pane{display:none;width:100%;height:calc(100% - 50px);border:0}
+.pane.on{display:block}
 </style></head>
 <body>
-<header><h1>주도주 자동 선별</h1><p>실행 시각 2026-12-04 15:35</p></header>
-<main>
-<section>
-  <h2>최종 후보</h2>
-  <div class="btns" id="candBtns"></div>
-  <div id="cands"></div>
-</section>
-<section>
-  <h2>테마별 정리</h2>
-  <div class="btns" id="themeBasis"></div>
-  <div class="btns" id="themeSortBtns"></div>
-  <div class="btns" id="memBtns"></div>
-  <table>
-    <thead><tr><th>테마</th><th>평균 등락률</th><th>거래대금 합계</th><th>후보</th><th>대장주</th></tr></thead>
-    <tbody id="themes"></tbody>
-  </table>
-  <div class="hint">테마 줄을 누르면 구성 종목이 펼쳐집니다. 거래대금 0인 종목은 제외되었습니다.</div>
-</section>
-</main>
+<div class="tabs">
+  <button id="t1" class="on" onclick="show('juju')">주도주</button>
+  <button id="t2" onclick="show('suka')">수급 카드</button>
+</div>
+<iframe id="juju" class="pane on" src="juju.html" title="주도주"></iframe>
+<iframe id="suka" class="pane" src="suka.html" title="수급 카드"></iframe>
 <script>
-const DATA = {"updated": "2026-12-04 15:35", "candidates": [{"name": "엑스게이트", "code": "356680", "rt": 22.63, "amt": 554773.0, "cap": 904800.0, "level": 25850.0, "rt_rank": 3, "amt_rank": 15, "lead_themes": [], "sub_themes": ["보안주(정보)", "양자암호/양자컴퓨팅"]}, {"name": "신성델타테크", "code": "065350", "rt": 29.97, "amt": 133175.0, "cap": 1168100.0, "level": 36250.0, "rt_rank": 17, "amt_rank": 69, "lead_themes": ["2차전지", "2차전지(소재/부품)", "로봇(산업용/협동로봇 등)", "초전도체"], "sub_themes": []}, {"name": "한컴위드", "code": "054920", "rt": 22.03, "amt": 113329.0, "cap": 166500.0, "level": 5390.0, "rt_rank": 14, "amt_rank": 82, "lead_themes": ["모바일콘텐츠(스마트폰/태블릿PC)", "블록체인"], "sub_themes": ["핀테크(FinTech)", "인터넷은행", "스테이블코인"]}], "themes": [{"name": "보안주(정보)", "cand_sum": 668102.0, "total_sum": 1378406.0, "avg_rt": 10.816500000000001, "leader": "라닉스", "cands": [{"name": "엑스게이트", "role": "주도주"}, {"name": "한컴위드", "role": ""}], "members": [{"name": "라닉스", "rt": 29.99, "amt": 1395.0, "role": "대장주"}, {"name": "한국정보인증", "rt": 29.94, "amt": 75836.0, "role": "주도주"}, {"name": "엑스게이트", "rt": 22.63, "amt": 554773.0, "role": "주도주"}, {"name": "한컴위드", "rt": 22.03, "amt": 113329.0, "role": ""}, {"name": "파수AI", "rt": 18.43, "amt": 51667.0, "role": ""}, {"name": "아이티센피엔에스", "rt": 15.96, "amt": 14483.0, "role": ""}, {"name": "인스피언", "rt": 12.92, "amt": 623.0, "role": ""}, {"name": "이니텍", "rt": 11.53, "amt": 1717.0, "role": ""}, {"name": "지니언스", "rt": 9.79, "amt": 319556.0, "role": ""}, {"name": "한국전자인증", "rt": 9.14, "amt": 3426.0, "role": ""}, {"name": "SGA솔루션즈", "rt": 6.38, "amt": 5185.0, "role": ""}, {"name": "지란지교시큐리티", "rt": 5.67, "amt": 260.0, "role": ""}, {"name": "파이오링크", "rt": 5.18, "amt": 2177.0, "role": ""}, {"name": "드림시큐리티", "rt": 4.05, "amt": 184522.0, "role": ""}, {"name": "나노씨엠에스", "rt": 3.71, "amt": 312.0, "role": ""}, {"name": "에스에스알", "rt": 3.16, "amt": 10.0, "role": ""}, {"name": "에스피소프트", "rt": 2.14, "amt": 47871.0, "role": ""}, {"name": "소프트캠프", "rt": 1.29, "amt": 162.0, "role": ""}, {"name": "시큐브", "rt": 1.24, "amt": 193.0, "role": ""}, {"name": "싸이버원", "rt": 1.15, "amt": 909.0, "role": ""}]}, {"name": "양자암호/양자컴퓨팅", "cand_sum": 668102.0, "total_sum": 1649406.0, "avg_rt": 9.11, "leader": "라닉스", "cands": [{"name": "엑스게이트", "role": "주도주"}, {"name": "한컴위드", "role": ""}], "members": [{"name": "라닉스", "rt": 29.99, "amt": 1395.0, "role": "대장주"}, {"name": "파인텍", "rt": 29.98, "amt": 1425.0, "role": "주도주"}, {"name": "한국정보인증", "rt": 29.94, "amt": 76952.0, "role": "주도주"}, {"name": "엑스게이트", "rt": 22.63, "amt": 555451.0, "role": "주도주"}, {"name": "한컴위드", "rt": 22.03, "amt": 113444.0, "role": ""}, {"name": "아이티센피엔에스", "rt": 15.96, "amt": 14487.0, "role": ""}, {"name": "코위버", "rt": 15.51, "amt": 16863.0, "role": ""}, {"name": "큐에스아이", "rt": 5.2, "amt": 8213.0, "role": ""}, {"name": "드림시큐리티", "rt": 4.05, "amt": 184557.0, "role": ""}, {"name": "한국첨단소재", "rt": 2.34, "amt": 25195.0, "role": ""}, {"name": "우리넷", "rt": 1.61, "amt": 37547.0, "role": ""}, {"name": "포톤", "rt": 1.32, "amt": 1427.0, "role": ""}, {"name": "KT", "rt": 1.14, "amt": 49254.0, "role": ""}, {"name": "라온시큐어", "rt": 0.97, "amt": 52031.0, "role": ""}, {"name": "LG유플러스", "rt": 0.96, "amt": 24751.0, "role": ""}, {"name": "한국첨단솔루션", "rt": 0.41, "amt": 81.0, "role": ""}, {"name": "아톤", "rt": 0.14, "amt": 92914.0, "role": ""}, {"name": "한울소재과학", "rt": 0.0, "amt": 1861.0, "role": ""}, {"name": "케이씨에스", "rt": -0.43, "amt": 101199.0, "role": ""}, {"name": "SK텔레콤", "rt": -1.55, "amt": 290359.0, "role": ""}]}, {"name": "2차전지", "cand_sum": 133175.0, "total_sum": 264221.0, "avg_rt": 4.3255, "leader": "신성델타테크", "cands": [{"name": "신성델타테크", "role": "대장주"}], "members": [{"name": "신성델타테크", "rt": 29.97, "amt": 133175.0, "role": "대장주"}, {"name": "파워로직스", "rt": 29.93, "amt": 26833.0, "role": "주도주"}, {"name": "탑엔지니어링", "rt": 7.43, "amt": 2442.0, "role": "주도주"}, {"name": "이녹스", "rt": 5.53, "amt": 30.0, "role": ""}, {"name": "한빛레이저", "rt": 5.06, "amt": 57927.0, "role": ""}, {"name": "고려아연", "rt": 2.87, "amt": 42186.0, "role": ""}, {"name": "에스코넥", "rt": 2.78, "amt": 161.0, "role": ""}, {"name": "지에프아이", "rt": 1.94, "amt": 585.0, "role": ""}, {"name": "에스켐", "rt": 1.71, "amt": 15.0, "role": ""}, {"name": "자비스", "rt": 1.52, "amt": 22.0, "role": ""}, {"name": "엔시스", "rt": 1.29, "amt": 25.0, "role": ""}, {"name": "동원시스템즈", "rt": 0.49, "amt": 351.0, "role": ""}, {"name": "나라엠앤디", "rt": 0.0, "amt": 12.0, "role": ""}, {"name": "성우", "rt": -0.17, "amt": 91.0, "role": ""}, {"name": "이닉스", "rt": -0.34, "amt": 18.0, "role": ""}, {"name": "서원인텍", "rt": -0.58, "amt": 48.0, "role": ""}, {"name": "브이원텍", "rt": -0.6, "amt": 261.0, "role": ""}, {"name": "동국알앤에스", "rt": -0.61, "amt": 24.0, "role": ""}, {"name": "유에스티", "rt": -0.69, "amt": 8.0, "role": ""}, {"name": "웰크론한텍", "rt": -1.02, "amt": 7.0, "role": ""}]}, {"name": "2차전지(소재/부품)", "cand_sum": 133175.0, "total_sum": 234125.0, "avg_rt": 3.7, "leader": "신성델타테크", "cands": [{"name": "신성델타테크", "role": "대장주"}], "members": [{"name": "신성델타테크", "rt": 29.97, "amt": 133210.0, "role": "대장주"}, {"name": "파워로직스", "rt": 29.93, "amt": 26837.0, "role": "주도주"}, {"name": "신성에스티", "rt": 10.95, "amt": 27690.0, "role": "주도주"}, {"name": "이녹스", "rt": 5.53, "amt": 30.0, "role": ""}, {"name": "에스코넥", "rt": 2.78, "amt": 161.0, "role": ""}, {"name": "고려아연", "rt": 2.76, "amt": 42373.0, "role": ""}, {"name": "에스켐", "rt": 1.71, "amt": 15.0, "role": ""}, {"name": "동원시스템즈", "rt": 0.49, "amt": 351.0, "role": ""}, {"name": "글로벌에스엠", "rt": 0.1, "amt": 49.0, "role": ""}, {"name": "나라엠앤디", "rt": 0.0, "amt": 12.0, "role": ""}, {"name": "성우", "rt": -0.17, "amt": 91.0, "role": ""}, {"name": "이닉스", "rt": -0.34, "amt": 18.0, "role": ""}, {"name": "서원인텍", "rt": -0.58, "amt": 48.0, "role": ""}, {"name": "동국알앤에스", "rt": -0.61, "amt": 24.0, "role": ""}, {"name": "유에스티", "rt": -0.69, "amt": 8.0, "role": ""}, {"name": "조광페인트", "rt": -1.19, "amt": 35.0, "role": ""}, {"name": "DI동일", "rt": -1.42, "amt": 374.0, "role": ""}, {"name": "이랜텍", "rt": -1.52, "amt": 666.0, "role": ""}, {"name": "아이티엠반도체", "rt": -1.78, "amt": 1971.0, "role": ""}, {"name": "황금에스티", "rt": -1.92, "amt": 162.0, "role": ""}]}, {"name": "로봇(산업용/협동로봇 등)", "cand_sum": 133175.0, "total_sum": 195280.0, "avg_rt": 0.5704999999999999, "leader": "신성델타테크", "cands": [{"name": "신성델타테크", "role": "대장주"}], "members": [{"name": "신성델타테크", "rt": 29.97, "amt": 133217.0, "role": "대장주"}, {"name": "벡트로보틱스", "rt": 4.32, "amt": 4184.0, "role": "주도주"}, {"name": "오늘이엔엠", "rt": 2.12, "amt": 219.0, "role": "주도주"}, {"name": "서암기계공업", "rt": 1.43, "amt": 31.0, "role": ""}, {"name": "에스엘", "rt": 0.37, "amt": 6160.0, "role": ""}, {"name": "글로벌에스엠", "rt": 0.1, "amt": 49.0, "role": ""}, {"name": "아인스팩씨엔에스", "rt": -0.23, "amt": 54.0, "role": ""}, {"name": "브이원텍", "rt": -0.6, "amt": 261.0, "role": ""}, {"name": "케이피에프", "rt": -0.75, "amt": 209.0, "role": ""}, {"name": "대성하이텍", "rt": -0.79, "amt": 16796.0, "role": ""}, {"name": "SJG세종", "rt": -0.81, "amt": 280.0, "role": ""}, {"name": "링크솔루션", "rt": -0.92, "amt": 854.0, "role": ""}, {"name": "코닉오토메이션", "rt": -1.33, "amt": 69.0, "role": ""}, {"name": "아이티엠반도체", "rt": -1.78, "amt": 1971.0, "role": ""}, {"name": "액트로", "rt": -2.68, "amt": 945.0, "role": ""}, {"name": "아진엑스텍", "rt": -2.69, "amt": 15600.0, "role": ""}, {"name": "삼익THK", "rt": -3.45, "amt": 399.0, "role": ""}, {"name": "러셀", "rt": -3.49, "amt": 52.0, "role": ""}, {"name": "케이알엠", "rt": -3.61, "amt": 114.0, "role": ""}, {"name": "HL만도", "rt": -3.77, "amt": 13816.0, "role": ""}]}, {"name": "초전도체", "cand_sum": 133175.0, "total_sum": 732347.0, "avg_rt": 4.285, "leader": "신성델타테크", "cands": [{"name": "신성델타테크", "role": "대장주"}], "members": [{"name": "신성델타테크", "rt": 29.97, "amt": 133218.0, "role": "대장주"}, {"name": "파워로직스", "rt": 29.93, "amt": 26837.0, "role": "주도주"}, {"name": "그린리소스", "rt": 17.92, "amt": 20844.0, "role": "주도주"}, {"name": "고려제강", "rt": 15.19, "amt": 35406.0, "role": ""}, {"name": "탑엔지니어링", "rt": 7.43, "amt": 2442.0, "role": ""}, {"name": "서남", "rt": 7.27, "amt": 14572.0, "role": ""}, {"name": "모비스", "rt": 3.05, "amt": 16496.0, "role": ""}, {"name": "인지컨트롤스", "rt": 1.64, "amt": 883.0, "role": ""}, {"name": "인지디스플레", "rt": 1.1, "amt": 14.0, "role": ""}, {"name": "덕성", "rt": -0.13, "amt": 11292.0, "role": ""}, {"name": "한양이엔지", "rt": -4.89, "amt": 3792.0, "role": ""}, {"name": "원익피앤이", "rt": -5.21, "amt": 1057.0, "role": ""}, {"name": "아센디오", "rt": -6.53, "amt": 64.0, "role": ""}, {"name": "비츠로테크", "rt": -8.72, "amt": 28068.0, "role": ""}, {"name": "LS ELECTRIC", "rt": -9.13, "amt": 429596.0, "role": "주도주"}, {"name": "아모텍", "rt": -10.33, "amt": 7766.0, "role": ""}]}, {"name": "모바일콘텐츠(스마트폰/태블릿PC)", "cand_sum": 113329.0, "total_sum": 252967.0, "avg_rt": 0.8140000000000001, "leader": "한컴위드", "cands": [{"name": "한컴위드", "role": "대장주"}], "members": [{"name": "한컴위드", "rt": 22.03, "amt": 113420.0, "role": "대장주"}, {"name": "한컴", "rt": 3.55, "amt": 64822.0, "role": "주도주"}, {"name": "핑거스토리", "rt": 1.16, "amt": 31.0, "role": "주도주"}, {"name": "KT", "rt": 1.14, "amt": 49253.0, "role": ""}, {"name": "YTN", "rt": 0.96, "amt": 151.0, "role": ""}, {"name": "다산디엠씨", "rt": 0.94, "amt": 12.0, "role": ""}, {"name": "YBM넷", "rt": 0.42, "amt": 22.0, "role": ""}, {"name": "셀바스AI", "rt": 0.37, "amt": 23424.0, "role": ""}, {"name": "포시에스", "rt": 0.25, "amt": 12.0, "role": ""}, {"name": "TJ미디어", "rt": 0.14, "amt": 41.0, "role": ""}, {"name": "KT지니뮤직", "rt": 0.0, "amt": 40.0, "role": ""}, {"name": "케이티알파", "rt": -0.7, "amt": 177.0, "role": ""}, {"name": "KG파이낸셜", "rt": -0.89, "amt": 155.0, "role": ""}, {"name": "플랜티넷", "rt": -1.13, "amt": 15.0, "role": ""}, {"name": "폴라리스오피스", "rt": -1.27, "amt": 1117.0, "role": ""}, {"name": "디앤씨미디어", "rt": -1.59, "amt": 47.0, "role": ""}, {"name": "삼성출판사", "rt": -1.8, "amt": 75.0, "role": ""}, {"name": "KT밀리의서재", "rt": -2.11, "amt": 106.0, "role": ""}, {"name": "인포뱅크", "rt": -2.45, "amt": 12.0, "role": ""}, {"name": "NHN벅스", "rt": -2.74, "amt": 35.0, "role": ""}]}, {"name": "핀테크(FinTech)", "cand_sum": 113329.0, "total_sum": 604268.0, "avg_rt": 4.192500000000001, "leader": "한국정보인증", "cands": [{"name": "한컴위드", "role": "주도주"}], "members": [{"name": "한국정보인증", "rt": 29.94, "amt": 76927.0, "role": "대장주"}, {"name": "한컴위드", "rt": 22.03, "amt": 113436.0, "role": "주도주"}, {"name": "아이티센피엔에스", "rt": 15.96, "amt": 14487.0, "role": "주도주"}, {"name": "이니텍", "rt": 11.53, "amt": 1717.0, "role": ""}, {"name": "한국전자인증", "rt": 9.14, "amt": 3458.0, "role": ""}, {"name": "SGA솔루션즈", "rt": 6.38, "amt": 5186.0, "role": ""}, {"name": "한국정보통신", "rt": 2.03, "amt": 311.0, "role": ""}, {"name": "시큐브", "rt": 1.24, "amt": 193.0, "role": ""}, {"name": "KT", "rt": 1.14, "amt": 49254.0, "role": ""}, {"name": "라온시큐어", "rt": 0.97, "amt": 52031.0, "role": ""}, {"name": "아톤", "rt": 0.14, "amt": 92911.0, "role": ""}, {"name": "가비아", "rt": 0.1, "amt": 1094.0, "role": ""}, {"name": "브리지텍", "rt": -0.2, "amt": 59.0, "role": ""}, {"name": "KG파이낸셜", "rt": -0.89, "amt": 155.0, "role": ""}, {"name": "웹케시", "rt": -1.86, "amt": 656.0, "role": ""}, {"name": "SK", "rt": -2.11, "amt": 179386.0, "role": "주도주"}, {"name": "인포뱅크", "rt": -2.45, "amt": 12.0, "role": ""}, {"name": "헥토이노베이션", "rt": -3.01, "amt": 1608.0, "role": ""}, {"name": "KG이니시스", "rt": -3.11, "amt": 2606.0, "role": ""}, {"name": "이글루", "rt": -3.12, "amt": 8781.0, "role": ""}]}, {"name": "인터넷은행", "cand_sum": 113329.0, "total_sum": 665015.0, "avg_rt": 3.5660000000000003, "leader": "한국정보인증", "cands": [{"name": "한컴위드", "role": "주도주"}], "members": [{"name": "한국정보인증", "rt": 29.94, "amt": 76935.0, "role": "대장주"}, {"name": "한컴위드", "rt": 22.03, "amt": 113436.0, "role": "주도주"}, {"name": "이니텍", "rt": 11.53, "amt": 1717.0, "role": "주도주"}, {"name": "한국전자인증", "rt": 9.14, "amt": 3458.0, "role": ""}, {"name": "드림시큐리티", "rt": 4.05, "amt": 184555.0, "role": "주도주"}, {"name": "시큐브", "rt": 1.24, "amt": 193.0, "role": ""}, {"name": "KT", "rt": 1.14, "amt": 49254.0, "role": ""}, {"name": "라온시큐어", "rt": 0.97, "amt": 52031.0, "role": ""}, {"name": "인포바인", "rt": 0.92, "amt": 4.0, "role": ""}, {"name": "예스24", "rt": 0.0, "amt": 21.0, "role": ""}, {"name": "브리지텍", "rt": -0.2, "amt": 59.0, "role": ""}, {"name": "인지소프트", "rt": -0.41, "amt": 202.0, "role": ""}, {"name": "NICE평가정보", "rt": -0.65, "amt": 884.0, "role": ""}, {"name": "KB금융", "rt": -0.66, "amt": 165724.0, "role": ""}, {"name": "알서포트", "rt": -0.76, "amt": 62.0, "role": ""}, {"name": "KG파이낸셜", "rt": -0.89, "amt": 155.0, "role": ""}, {"name": "한세예스24홀딩스", "rt": -0.96, "amt": 42.0, "role": ""}, {"name": "카카오뱅크", "rt": -1.31, "amt": 14106.0, "role": ""}, {"name": "케이뱅크", "rt": -1.35, "amt": 2165.0, "role": ""}, {"name": "인포뱅크", "rt": -2.45, "amt": 12.0, "role": ""}]}, {"name": "블록체인", "cand_sum": 113329.0, "total_sum": 1504583.0, "avg_rt": 3.1325, "leader": "한컴위드", "cands": [{"name": "한컴위드", "role": "대장주"}], "members": [{"name": "한컴위드", "rt": 22.03, "amt": 113443.0, "role": "대장주"}, {"name": "파수AI", "rt": 18.43, "amt": 51683.0, "role": "주도주"}, {"name": "이니텍", "rt": 11.53, "amt": 1717.0, "role": "주도주"}, {"name": "한국전자인증", "rt": 9.14, "amt": 3459.0, "role": ""}, {"name": "SGA솔루션즈", "rt": 6.38, "amt": 5186.0, "role": ""}, {"name": "드림시큐리티", "rt": 4.05, "amt": 184556.0, "role": ""}, {"name": "삼성에스디에스", "rt": 2.37, "amt": 434164.0, "role": "주도주"}, {"name": "롯데이노베이트", "rt": 1.87, "amt": 1005.0, "role": ""}, {"name": "시큐브", "rt": 1.24, "amt": 193.0, "role": ""}, {"name": "KT", "rt": 1.14, "amt": 49254.0, "role": ""}, {"name": "라온시큐어", "rt": 0.97, "amt": 52031.0, "role": ""}, {"name": "케이엘넷", "rt": 0.37, "amt": 75.0, "role": ""}, {"name": "대성창투", "rt": -0.47, "amt": 27.0, "role": ""}, {"name": "케이사인", "rt": -0.79, "amt": 23127.0, "role": ""}, {"name": "SK텔레콤", "rt": -1.55, "amt": 290350.0, "role": ""}, {"name": "아이티센글로벌", "rt": -2.08, "amt": 53666.0, "role": ""}, {"name": "SK", "rt": -2.11, "amt": 179389.0, "role": ""}, {"name": "LG", "rt": -2.44, "amt": 20175.0, "role": ""}, {"name": "유수홀딩스", "rt": -3.34, "amt": 197.0, "role": ""}, {"name": "카카오", "rt": -4.09, "amt": 40886.0, "role": ""}]}, {"name": "스테이블코인", "cand_sum": 113329.0, "total_sum": 1334181.0, "avg_rt": 0.7275000000000003, "leader": "한국정보인증", "cands": [{"name": "한컴위드", "role": "주도주"}], "members": [{"name": "한국정보인증", "rt": 29.94, "amt": 76982.0, "role": "대장주"}, {"name": "한컴위드", "rt": 22.03, "amt": 113445.0, "role": "주도주"}, {"name": "아이티센피엔에스", "rt": 15.96, "amt": 14488.0, "role": "주도주"}, {"name": "드림시큐리티", "rt": 4.05, "amt": 184557.0, "role": ""}, {"name": "라온시큐어", "rt": 0.97, "amt": 52031.0, "role": ""}, {"name": "한국첨단솔루션", "rt": 0.41, "amt": 81.0, "role": ""}, {"name": "아톤", "rt": 0.14, "amt": 92914.0, "role": ""}, {"name": "KG파이낸셜", "rt": -0.89, "amt": 155.0, "role": ""}, {"name": "아이티센글로벌", "rt": -2.54, "amt": 53677.0, "role": ""}, {"name": "KG이니시스", "rt": -2.9, "amt": 2606.0, "role": ""}, {"name": "헥토이노베이션", "rt": -3.01, "amt": 1608.0, "role": ""}, {"name": "핑거", "rt": -3.13, "amt": 2020.0, "role": ""}, {"name": "원", "rt": -3.92, "amt": 238.0, "role": ""}, {"name": "NAVER", "rt": -4.3, "amt": 199526.0, "role": ""}, {"name": "위메이드", "rt": -4.72, "amt": 2593.0, "role": ""}, {"name": "뱅크웨어글로벌", "rt": -5.66, "amt": 88.0, "role": ""}, {"name": "LG씨엔에스", "rt": -6.39, "amt": 528779.0, "role": "주도주"}, {"name": "미투온", "rt": -6.81, "amt": 1489.0, "role": ""}, {"name": "NHN KCP", "rt": -7.14, "amt": 3050.0, "role": ""}, {"name": "다날", "rt": -7.54, "amt": 3854.0, "role": ""}]}]};
-const S = {candSort:'amt', basis:'cand', themeSort:'amt', memSort:'amt'};
-const OPEN = new Set();
-
-function mk(tag, cls, text){
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text !== undefined && text !== null) e.textContent = String(text);
-  return e;
+function show(name){
+  document.getElementById('juju').classList.toggle('on', name==='juju');
+  document.getElementById('suka').classList.toggle('on', name==='suka');
+  document.getElementById('t1').classList.toggle('on', name==='juju');
+  document.getElementById('t2').classList.toggle('on', name==='suka');
 }
-/* 거래대금·시가총액 값은 백만 원 단위로 들어온다 */
-function fmtAmt(v){ return Math.round(v/100).toLocaleString('ko-KR') + '억'; }
-function fmtCap(v){
-  const eok = v/100;
-  if (eok >= 10000) return (eok/10000).toFixed(1) + '조';
-  return Math.round(eok).toLocaleString('ko-KR') + '억';
-}
-function fmtRt(v){ return (v>=0?'+':'') + Number(v).toFixed(2) + '%'; }
-function upDown(v){ return v>=0 ? 'up' : 'down'; }
-function btn(label, on, fn){ const b = mk('button', on?'on':'', label); b.onclick = fn; return b; }
-function bar(v, max, color){
-  const w = mk('div', 'bar' + (color ? ' ' + color : ''));
-  const i = mk('i');
-  i.style.width = (max > 0 ? Math.min(100, Math.abs(v) / max * 100) : 0) + '%';
-  w.appendChild(i);
-  return w;
-}
-function metric(label, v, max, color, valText, valCls){
-  const r = mk('div', 'metric');
-  r.appendChild(mk('span', 'mlabel', label));
-  r.appendChild(bar(v, max, color));
-  r.appendChild(mk('span', 'mval ' + (valCls||''), valText));
-  return r;
-}
-function themeRow(label, cls, names){
-  const r = mk('div', 'trow');
-  r.appendChild(mk('span', 'badge ' + cls, label));
-  if (names && names.length){
-    names.forEach(n => r.appendChild(mk('span', 'tchip', n)));
-  } else {
-    r.appendChild(mk('span', 'tnone', '해당 테마 없음'));
-  }
-  return r;
-}
-
-function renderButtons(){
-  const cb = document.getElementById('candBtns'); cb.innerHTML = '';
-  cb.appendChild(mk('span', '', '정렬'));
-  cb.appendChild(btn('거래대금순', S.candSort==='amt', () => { S.candSort='amt'; renderAll(); }));
-  cb.appendChild(btn('등락률순', S.candSort==='rt', () => { S.candSort='rt'; renderAll(); }));
-
-  const tb = document.getElementById('themeBasis'); tb.innerHTML = '';
-  tb.appendChild(mk('span', '', '합계 기준'));
-  tb.appendChild(btn('후보 합계 (기본)', S.basis==='cand', () => { S.basis='cand'; renderAll(); }));
-  tb.appendChild(btn('테마 전체 합계', S.basis==='total', () => { S.basis='total'; renderAll(); }));
-
-  const ts = document.getElementById('themeSortBtns'); ts.innerHTML = '';
-  ts.appendChild(mk('span', '', '테마 정렬'));
-  ts.appendChild(btn('거래대금순', S.themeSort==='amt', () => { S.themeSort='amt'; renderAll(); }));
-  ts.appendChild(btn('등락률순', S.themeSort==='rt', () => { S.themeSort='rt'; renderAll(); }));
-
-  const mb = document.getElementById('memBtns'); mb.innerHTML = '';
-  mb.appendChild(mk('span', '', '종목 정렬'));
-  mb.appendChild(btn('거래대금순', S.memSort==='amt', () => { S.memSort='amt'; renderAll(); }));
-  mb.appendChild(btn('등락률순', S.memSort==='rt', () => { S.memSort='rt'; renderAll(); }));
-}
-
-function renderCands(){
-  const box = document.getElementById('cands'); box.innerHTML = '';
-  const list = DATA.candidates.slice()
-    .sort((a,b) => S.candSort==='rt' ? b.rt-a.rt : b.amt-a.amt);
-  if (!list.length){ box.appendChild(mk('div', 'empty', '오늘은 조건을 모두 통과한 종목이 없습니다.')); return; }
-  list.forEach(c => {
-    const card = mk('div', 'card');
-
-    const head = mk('div', 'chead');
-    head.appendChild(mk('span', 'cname', c.name));
-    const ranks = mk('span', 'ranks');
-    ranks.appendChild(mk('span', 'chip', '관심 ' + (c.rt_rank ? c.rt_rank + '위' : '-')));
-    ranks.appendChild(mk('span', 'chip', '거래 ' + (c.amt_rank ? c.amt_rank + '위' : '-')));
-    head.appendChild(ranks);
-    card.appendChild(head);
-
-    card.appendChild(themeRow('대장주', 'b-lead', c.lead_themes));
-    card.appendChild(themeRow('주도주', 'b-sub', c.sub_themes));
-
-    const lv = (c.level !== null && c.level !== undefined) ? Math.round(c.level).toLocaleString('ko-KR') + '원' : '-';
-    const cap = c.cap ? fmtCap(c.cap) : '-';
-    const foot = mk('div', 'cfoot');
-    const f1 = mk('span', ''); f1.appendChild(document.createTextNode('돌파가 ')); f1.appendChild(mk('b', '', lv));
-    const f2 = mk('span', ''); f2.appendChild(document.createTextNode('시가총액 ')); f2.appendChild(mk('b', '', cap));
-    foot.appendChild(f1); foot.appendChild(f2);
-    card.appendChild(foot);
-
-    box.appendChild(card);
-  });
-}
-
-function memberTable(t){
-  const sorted = t.members.slice().sort((a,b) => S.memSort==='rt' ? b.rt-a.rt : b.amt-a.amt);
-  const table = mk('table');
-  const thead = mk('thead'); const hr = mk('tr');
-  ['종목','등락률','거래대금','역할'].forEach(h => hr.appendChild(mk('th', '', h)));
-  thead.appendChild(hr); table.appendChild(thead);
-  const tbody = mk('tbody');
-  sorted.forEach(m => {
-    const r = mk('tr');
-    r.appendChild(mk('td', '', m.name));
-    r.appendChild(mk('td', upDown(m.rt), fmtRt(m.rt)));
-    r.appendChild(mk('td', '', fmtAmt(m.amt)));
-    const rc = mk('td', '');
-    if (m.role) rc.appendChild(mk('span', 'badge ' + (m.role==='대장주' ? 'b-lead' : 'b-sub'), m.role));
-    r.appendChild(rc);
-    tbody.appendChild(r);
-  });
-  table.appendChild(tbody);
-  return table;
-}
-
-function renderThemes(){
-  const tb = document.getElementById('themes'); tb.innerHTML = '';
-  const sumOf = t => S.basis==='cand' ? t.cand_sum : t.total_sum;
-  const list = DATA.themes.slice()
-    .sort((a,b) => S.themeSort==='rt' ? b.avg_rt-a.avg_rt : sumOf(b)-sumOf(a));
-  if (!list.length){
-    const r = mk('tr'); const td = mk('td', '', '해당 테마가 없습니다.'); td.colSpan = 5; r.appendChild(td); tb.appendChild(r); return;
-  }
-  list.forEach(t => {
-    const tr = mk('tr', 'theme');
-    tr.appendChild(mk('td', '', t.name));
-    tr.appendChild(mk('td', upDown(t.avg_rt), fmtRt(t.avg_rt)));
-    tr.appendChild(mk('td', '', fmtAmt(sumOf(t))));
-    tr.appendChild(mk('td', '', t.cands.map(c => c.name).join(', ')));
-    tr.appendChild(mk('td', '', t.leader));
-    const mtr = mk('tr', 'members' + (OPEN.has(t.name) ? ' open' : ''));
-    const td = mk('td'); td.colSpan = 5; td.appendChild(memberTable(t)); mtr.appendChild(td);
-    tr.onclick = () => {
-      if (OPEN.has(t.name)) OPEN.delete(t.name); else OPEN.add(t.name);
-      mtr.classList.toggle('open');
-    };
-    tb.appendChild(tr); tb.appendChild(mtr);
-  });
-}
-
-function renderAll(){ renderButtons(); renderCands(); renderThemes(); }
-renderAll();
 </script>
 </body></html>
