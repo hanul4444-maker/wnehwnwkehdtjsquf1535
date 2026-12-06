@@ -17,36 +17,37 @@ h2{font-size:20px;margin:0 0 12px}
 #mtitle{font-size:20px;font-weight:700}
 .legend{display:flex;gap:8px;margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.wd{text-align:center;font-size:14px;font-weight:700;color:#555;padding:4px 0}
+.wd{text-align:center;font-size:15px;font-weight:700;color:#555;padding:4px 0}
 .day{min-height:76px;background:#fafbfc;border-radius:8px;padding:4px;border:1px solid transparent}
 .day.has{background:#fff;border-color:#e1e5ec;cursor:pointer}
 .day.sel{outline:2px solid #1f2a44}
-.dn{font-size:15px;font-weight:700}
-.tag{display:block;font-size:12px;border-radius:6px;padding:1px 5px;color:#fff;margin-top:3px;white-space:nowrap}
-.tj{background:#2b8a3e}
-.ts{background:#7048e8}
+.dn{font-size:16px;font-weight:700}
+.tag{display:block;font-size:15px;border-radius:6px;padding:1px 5px;color:#fff;margin-top:3px;white-space:nowrap}
+.tl{background:#e03131}
+.tb{background:#f08c00}
+.ts{background:#e5a500;color:#1d2330}
 .sub{font-size:16px;font-weight:700;margin:14px 0 6px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 0;border-bottom:1px solid #eceef2}
-.nm{font-size:17px;font-weight:700;min-width:110px}
-.v{font-size:15px;color:#444}
+.nm{font-size:22px;font-weight:700;min-width:110px}
+.v{font-size:16px;color:#444}
 .up{color:#e03131}
 .down{color:#1c7ed6}
 .card{border:1px solid #e1e5ec;border-radius:12px;padding:12px;margin-bottom:10px}
-.chip{background:#eef2f8;color:#1f2a44;border-radius:12px;padding:2px 9px;font-size:14px;font-weight:700}
-.subj{font-size:15px;margin-top:4px}
-@media (max-width:600px){.day{min-height:62px}.tag{font-size:11px}.nm{min-width:90px}}
+.chip{background:#eef2f8;color:#1f2a44;border-radius:12px;padding:2px 9px;font-size:15px;font-weight:700}
+.subj{font-size:16px;margin-top:4px}
+@media (max-width:600px){.day{min-height:62px}.tag{font-size:12px}.nm{min-width:90px}}
 </style></head><body>
 <header><h1>달력</h1></header>
 <main>
 <section>
   <div class="calnav"><button id="prev">&#9664;</button><span id="mtitle"></span><button id="next">&#9654;</button></div>
-  <div class="legend"><span class="tag tj">주도주</span><span class="tag ts">수급주</span></div>
+  <div class="legend"><span class="tag tl">대장주</span><span class="tag tb">주도주</span><span class="tag ts">수급주</span></div>
   <div class="grid" id="grid"></div>
 </section>
 <section id="detail"></section>
 </main>
 <script>
-const H = {"juju": {"2026-12-01": [{"name": "비나텍", "rt": 29.73, "amt": 2726.0, "cap": 8868.0}, {"name": "아이씨티케이", "rt": 22.63, "amt": 1826.0, "cap": 4170.0}], "2026-12-02": [{"name": "대원전선", "rt": 29.95, "amt": 2988.0, "cap": 8641.0}], "2026-12-03": [{"name": "두산에너빌리티", "rt": 13.76, "amt": 4973.0, "cap": 355511.0}, {"name": "LS ELECTRIC", "rt": 13.91, "amt": 4657.0, "cap": 260100.0}, {"name": "HD현대일렉트릭", "rt": 22.31, "amt": 4462.0, "cap": 218085.0}, {"name": "LG씨엔에스", "rt": 21.65, "amt": 4032.0, "cap": 89135.0}, {"name": "대한전선", "rt": 17.78, "amt": 3888.0, "cap": 46744.0}, {"name": "엑스게이트", "rt": 29.9, "amt": 3325.0, "cap": 7378.0}, {"name": "아이씨티케이", "rt": 28.16, "amt": 2507.0, "cap": 5233.0}, {"name": "드림시큐리티", "rt": 26.53, "amt": 1749.0, "cap": 3595.0}, {"name": "미래에셋벤처투자", "rt": 12.58, "amt": 1325.0, "cap": 11580.0}, {"name": "아톤", "rt": 22.51, "amt": 1006.0, "cap": 1721.0}], "2026-12-04": [{"name": "엑스게이트", "rt": 22.63, "amt": 5548.0, "cap": 9048.0}, {"name": "신성델타테크", "rt": 29.97, "amt": 1332.0, "cap": 11681.0}, {"name": "한컴위드", "rt": 22.03, "amt": 1133.0, "cap": 1665.0}], "2026-12-06": [{"name": "엑스게이트", "rt": 22.44, "amt": 5933.56, "cap": 9034.0}, {"name": "신성델타테크", "rt": 29.97, "amt": 1335.79, "cap": 11681.0}, {"name": "한컴위드", "rt": 17.27, "amt": 1269.36, "cap": 1600.0}]}, "supply": {"2026-12-04": [{"name": "엑스게이트", "code": "356680", "rt": 22.44, "route": "경로 A", "passed": ["외국인", "프로그램"], "amt": 5933.56, "subj": {"외국인": {"net": 225.84, "ratio": 3.80614673147318, "streak": 4}, "기관": {"net": 67.37, "ratio": 1.135406063139161, "streak": 5}, "프로그램": {"net": 225.73, "ratio": 3.8042928697105953, "streak": 3}}}, {"name": "브이엠", "code": "089970", "rt": 7.54, "route": "A·B 모두", "passed": ["기관"], "amt": 988.82, "subj": {"외국인": {"net": -97.58, "ratio": -9.868327905988956, "streak": 0}, "기관": {"net": 126.19, "ratio": 12.761675532452823, "streak": 1}, "프로그램": {"net": -93.5, "ratio": -9.45571489249813, "streak": 0}}}]}};
+const H = {"juju": {"2026-12-01": [{"name": "비나텍", "rt": 29.73, "amt": 2726.0, "cap": 8868.0, "role": "대장주"}, {"name": "아이씨티케이", "rt": 22.63, "amt": 1826.0, "cap": 4170.0, "role": "대장주"}], "2026-12-02": [{"name": "대원전선", "rt": 29.95, "amt": 2988.0, "cap": 8641.0, "role": "대장주"}], "2026-12-03": [{"name": "두산에너빌리티", "rt": 13.76, "amt": 4973.0, "cap": 355511.0, "role": "대장주"}, {"name": "LS ELECTRIC", "rt": 13.91, "amt": 4657.0, "cap": 260100.0, "role": "대장주"}, {"name": "HD현대일렉트릭", "rt": 22.31, "amt": 4462.0, "cap": 218085.0, "role": "대장주"}, {"name": "LG씨엔에스", "rt": 21.65, "amt": 4032.0, "cap": 89135.0, "role": "대장주"}, {"name": "대한전선", "rt": 17.78, "amt": 3888.0, "cap": 46744.0, "role": "대장주"}, {"name": "엑스게이트", "rt": 29.9, "amt": 3325.0, "cap": 7378.0, "role": "주도주"}, {"name": "아이씨티케이", "rt": 28.16, "amt": 2507.0, "cap": 5233.0, "role": "대장주"}, {"name": "드림시큐리티", "rt": 26.53, "amt": 1749.0, "cap": 3595.0, "role": "대장주"}, {"name": "미래에셋벤처투자", "rt": 12.58, "amt": 1325.0, "cap": 11580.0, "role": "대장주"}, {"name": "아톤", "rt": 22.51, "amt": 1006.0, "cap": 1721.0, "role": "대장주"}], "2026-12-04": [{"name": "엑스게이트", "rt": 22.63, "amt": 5548.0, "cap": 9048.0, "role": "주도주"}, {"name": "신성델타테크", "rt": 29.97, "amt": 1332.0, "cap": 11681.0, "role": "대장주"}, {"name": "한컴위드", "rt": 22.03, "amt": 1133.0, "cap": 1665.0, "role": "대장주"}], "2026-12-06": [{"name": "엑스게이트", "rt": 22.44, "amt": 5934.0, "cap": 9034.0, "role": "주도주"}, {"name": "신성델타테크", "rt": 29.97, "amt": 1336.0, "cap": 11681.0, "role": "대장주"}, {"name": "한컴위드", "rt": 17.27, "amt": 1269.0, "cap": 1600.0, "role": "대장주"}], "2026-12-07": [{"name": "엑스게이트", "rt": 22.44, "amt": 5933.56, "cap": 9034.0, "role": "주도주"}, {"name": "신성델타테크", "rt": 29.97, "amt": 1335.79, "cap": 11681.0, "role": "대장주"}, {"name": "한컴위드", "rt": 17.27, "amt": 1269.36, "cap": 1600.0, "role": "대장주"}]}, "supply": {"2026-12-04": [{"name": "엑스게이트", "code": "356680", "rt": 22.44, "route": "경로 A", "passed": ["외국인", "프로그램"], "amt": 5933.56, "subj": {"외국인": {"net": 225.84, "ratio": 3.81, "streak": 4}, "기관": {"net": 67.37, "ratio": 1.14, "streak": 5}, "프로그램": {"net": 225.73, "ratio": 3.8, "streak": 3}}}, {"name": "브이엠", "code": "089970", "rt": 7.54, "route": "A·B 모두", "passed": ["기관"], "amt": 988.82, "subj": {"외국인": {"net": -97.58, "ratio": -9.87, "streak": 0}, "기관": {"net": 126.19, "ratio": 12.76, "streak": 1}, "프로그램": {"net": -93.5, "ratio": -9.46, "streak": 0}}}]}};
 const WD = ['일','월','화','수','목','금','토'];
 let months = [], mi = 0, selDay = null;
 
@@ -91,12 +92,15 @@ function render(){
   for (let i = 0; i < first; i++) grid.appendChild(el('div', 'day'));
   for (let d = 1; d <= last; d++){
     const key = cur + '-' + String(d).padStart(2,'0');
-    const jn = (H.juju[key] || []).length;
+    const jl = H.juju[key] || [];
+    const ln = jl.filter(x => x.role === '대장주').length;
+    const bn = jl.length - ln;
     const sn = (H.supply[key] || []).length;
-    const has = jn + sn > 0;
+    const has = jl.length + sn > 0;
     const cell = el('div', 'day' + (has ? ' has' : '') + (selDay === key ? ' sel' : ''));
     cell.appendChild(el('div', 'dn', d));
-    if (jn) cell.appendChild(el('span', 'tag tj', '주도 ' + jn));
+    if (ln) cell.appendChild(el('span', 'tag tl', '대장 ' + ln));
+    if (bn) cell.appendChild(el('span', 'tag tb', '주도 ' + bn));
     if (sn) cell.appendChild(el('span', 'tag ts', '수급 ' + sn));
     if (has) cell.onclick = () => { selDay = key; render(); renderDetail(key); };
     grid.appendChild(cell);
@@ -114,6 +118,7 @@ function renderDetail(key){
     jl.forEach(it => {
       const r = el('div', 'row');
       r.appendChild(el('span', 'nm', it.name));
+      r.appendChild(el('span', 'tag ' + (it.role === '대장주' ? 'tl' : 'tb'), it.role || '주도주'));
       r.appendChild(el('span', 'v ' + ((it.rt || 0) >= 0 ? 'up' : 'down'), fmtRt(it.rt)));
       r.appendChild(el('span', 'v', '거래대금 ' + fmtAmt(it.amt)));
       if (it.cap != null) r.appendChild(el('span', 'v', '시가총액 ' + fmtAmt(it.cap)));
