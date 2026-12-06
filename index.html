@@ -2,10 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>주도주 · 수급 카드</title>
+<title>주도주 · 수급주 · 달력</title>
 <style>
 html,body{margin:0;height:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f5f6f8}
-.tabs{display:flex;gap:0;background:#1f2a44;position:sticky;top:0;z-index:2}
+.tabs{display:flex;background:#1f2a44;position:sticky;top:0;z-index:2}
 .tabs button{flex:1;border:0;background:transparent;color:#cfd6e4;padding:14px 0;font-size:17px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
 .tabs button.on{color:#fff;border-bottom-color:#fff}
 .pane{display:none;width:100%;height:calc(100% - 50px);border:0}
@@ -14,16 +14,20 @@ html,body{margin:0;height:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo'
 <body>
 <div class="tabs">
   <button id="t1" class="on" onclick="show('juju')">주도주</button>
-  <button id="t2" onclick="show('suka')">수급 카드</button>
+  <button id="t2" onclick="show('suka')">수급주</button>
+  <button id="t3" onclick="show('cal')">달력</button>
 </div>
 <iframe id="juju" class="pane on" src="juju.html" title="주도주"></iframe>
-<iframe id="suka" class="pane" src="suka.html" title="수급 카드"></iframe>
+<iframe id="suka" class="pane" src="suka.html" title="수급주"></iframe>
+<iframe id="cal" class="pane" src="calendar.html" title="달력"></iframe>
 <script>
 function show(name){
-  document.getElementById('juju').classList.toggle('on', name==='juju');
-  document.getElementById('suka').classList.toggle('on', name==='suka');
+  ['juju','suka','cal'].forEach(function(n){
+    document.getElementById(n).classList.toggle('on', n===name);
+  });
   document.getElementById('t1').classList.toggle('on', name==='juju');
   document.getElementById('t2').classList.toggle('on', name==='suka');
+  document.getElementById('t3').classList.toggle('on', name==='cal');
 }
 </script>
 </body></html>

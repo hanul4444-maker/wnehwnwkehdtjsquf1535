@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>달력</title>
+<style>
+html{font-size:16px}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;margin:0;background:#f5f6f8;color:#1d2330;line-height:1.5}
+header{background:#1f2a44;color:#fff;padding:18px 20px}
+header h1{font-size:22px;margin:0}
+main{padding:16px;max-width:1000px;margin:0 auto}
+section{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:20px;margin:0 0 12px}
+.calnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calnav button{border:1px solid #c9ced8;background:#fff;border-radius:18px;padding:8px 16px;font-size:16px;cursor:pointer}
+.calnav button:disabled{opacity:.35;cursor:default}
+#mtitle{font-size:20px;font-weight:700}
+.legend{display:flex;gap:8px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{text-align:center;font-size:14px;font-weight:700;color:#555;padding:4px 0}
+.day{min-height:76px;background:#fafbfc;border-radius:8px;padding:4px;border:1px solid transparent}
+.day.has{background:#fff;border-color:#e1e5ec;cursor:pointer}
+.day.sel{outline:2px solid #1f2a44}
+.dn{font-size:15px;font-weight:700}
+.tag{display:block;font-size:12px;border-radius:6px;padding:1px 5px;color:#fff;margin-top:3px;white-space:nowrap}
+.tj{background:#2b8a3e}
+.ts{background:#7048e8}
+.sub{font-size:16px;font-weight:700;margin:14px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:8px 0;border-bottom:1px solid #eceef2}
+.nm{font-size:17px;font-weight:700;min-width:110px}
+.v{font-size:15px;color:#444}
+.up{color:#e03131}
+.down{color:#1c7ed6}
+.card{border:1px solid #e1e5ec;border-radius:12px;padding:12px;margin-bottom:10px}
+.chip{background:#eef2f8;color:#1f2a44;border-radius:12px;padding:2px 9px;font-size:14px;font-weight:700}
+.subj{font-size:15px;margin-top:4px}
+@media (max-width:600px){.day{min-height:62px}.tag{font-size:11px}.nm{min-width:90px}}
+</style></head><body>
+<header><h1>달력</h1></header>
+<main>
+<section>
+  <div class="calnav"><button id="prev">&#9664;</button><span id="mtitle"></span><button id="next">&#9654;</button></div>
+  <div class="legend"><span class="tag tj">주도주</span><span class="tag ts">수급주</span></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="detail"></section>
+</main>
+<script>
+const H = {"juju": {"2026-12-01": [{"name": "비나텍", "rt": 29.73, "amt": 2726.0, "cap": 8868.0}, {"name": "아이씨티케이", "rt": 22.63, "amt": 1826.0, "cap": 4170.0}], "2026-12-02": [{"name": "대원전선", "rt": 29.95, "amt": 2988.0, "cap": 8641.0}], "2026-12-03": [{"name": "두산에너빌리티", "rt": 13.76, "amt": 4973.0, "cap": 355511.0}, {"name": "LS ELECTRIC", "rt": 13.91, "amt": 4657.0, "cap": 260100.0}, {"name": "HD현대일렉트릭", "rt": 22.31, "amt": 4462.0, "cap": 218085.0}, {"name": "LG씨엔에스", "rt": 21.65, "amt": 4032.0, "cap": 89135.0}, {"name": "대한전선", "rt": 17.78, "amt": 3888.0, "cap": 46744.0}, {"name": "엑스게이트", "rt": 29.9, "amt": 3325.0, "cap": 7378.0}, {"name": "아이씨티케이", "rt": 28.16, "amt": 2507.0, "cap": 5233.0}, {"name": "드림시큐리티", "rt": 26.53, "amt": 1749.0, "cap": 3595.0}, {"name": "미래에셋벤처투자", "rt": 12.58, "amt": 1325.0, "cap": 11580.0}, {"name": "아톤", "rt": 22.51, "amt": 1006.0, "cap": 1721.0}], "2026-12-04": [{"name": "엑스게이트", "rt": 22.63, "amt": 5548.0, "cap": 9048.0}, {"name": "신성델타테크", "rt": 29.97, "amt": 1332.0, "cap": 11681.0}, {"name": "한컴위드", "rt": 22.03, "amt": 1133.0, "cap": 1665.0}], "2026-12-06": [{"name": "엑스게이트", "rt": 22.44, "amt": 5933.56, "cap": 9034.0}, {"name": "신성델타테크", "rt": 29.97, "amt": 1335.79, "cap": 11681.0}, {"name": "한컴위드", "rt": 17.27, "amt": 1269.36, "cap": 1600.0}]}, "supply": {"2026-12-04": [{"name": "엑스게이트", "code": "356680", "rt": 22.44, "route": "경로 A", "passed": ["외국인", "프로그램"], "amt": 5933.56, "subj": {"외국인": {"net": 225.84, "ratio": 3.81, "streak": 4}, "기관": {"net": 67.37, "ratio": 1.14, "streak": 5}, "프로그램": {"net": 225.73, "ratio": 3.8, "streak": 3}}}, {"name": "브이엠", "code": "089970", "rt": 7.54, "route": "A·B 모두", "passed": ["기관"], "amt": 988.82, "subj": {"외국인": {"net": -97.58, "ratio": -9.87, "streak": 0}, "기관": {"net": 126.19, "ratio": 12.76, "streak": 1}, "프로그램": {"net": -93.5, "ratio": -9.46, "streak": 0}}}]}};
+const WD = ['일','월','화','수','목','금','토'];
+let months = [], mi = 0, selDay = null;
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined && text !== null) e.textContent = String(text);
+  return e;
+}
+function allKeys(){
+  return Array.from(new Set([...Object.keys(H.juju), ...Object.keys(H.supply)])).sort();
+}
+function buildMonths(){
+  const ks = allKeys();
+  if (!ks.length) return [];
+  let [y, m] = ks[0].slice(0,7).split('-').map(Number);
+  const [y2, m2] = ks[ks.length-1].slice(0,7).split('-').map(Number);
+  const out = [];
+  while (y < y2 || (y === y2 && m <= m2)) {
+    out.push(y + '-' + String(m).padStart(2,'0'));
+    m++; if (m > 12) { m = 1; y++; }
+  }
+  return out;
+}
+function fmtRt(v){ return v == null ? '-' : (v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'; }
+function fmtAmt(v){ return v == null ? '-' : Math.round(v).toLocaleString('ko-KR') + '억'; }
+function fmtNet(v){ return v == null ? '-' : (v >= 0 ? '+' : '') + Number(v).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '억'; }
+function fmtRatio(v){ return v == null ? '-' : (v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'; }
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  if (!months.length){ grid.appendChild(el('div','', '기록이 없습니다.')); return; }
+  const cur = months[mi];
+  document.getElementById('mtitle').textContent = cur.replace('-', '년 ') + '월';
+  document.getElementById('prev').disabled = mi <= 0;
+  document.getElementById('next').disabled = mi >= months.length - 1;
+  WD.forEach(w => grid.appendChild(el('div', 'wd', w)));
+  const [y, m] = cur.split('-').map(Number);
+  const first = new Date(y, m - 1, 1).getDay();
+  const last = new Date(y, m, 0).getDate();
+  for (let i = 0; i < first; i++) grid.appendChild(el('div', 'day'));
+  for (let d = 1; d <= last; d++){
+    const key = cur + '-' + String(d).padStart(2,'0');
+    const jn = (H.juju[key] || []).length;
+    const sn = (H.supply[key] || []).length;
+    const has = jn + sn > 0;
+    const cell = el('div', 'day' + (has ? ' has' : '') + (selDay === key ? ' sel' : ''));
+    cell.appendChild(el('div', 'dn', d));
+    if (jn) cell.appendChild(el('span', 'tag tj', '주도 ' + jn));
+    if (sn) cell.appendChild(el('span', 'tag ts', '수급 ' + sn));
+    if (has) cell.onclick = () => { selDay = key; render(); renderDetail(key); };
+    grid.appendChild(cell);
+  }
+}
+
+function renderDetail(key){
+  const box = document.getElementById('detail');
+  box.innerHTML = '';
+  const jl = H.juju[key] || [];
+  const sl = H.supply[key] || [];
+  box.appendChild(el('h2', '', key));
+  if (jl.length){
+    box.appendChild(el('div', 'sub', '주도주 ' + jl.length + '종목'));
+    jl.forEach(it => {
+      const r = el('div', 'row');
+      r.appendChild(el('span', 'nm', it.name));
+      r.appendChild(el('span', 'v ' + ((it.rt || 0) >= 0 ? 'up' : 'down'), fmtRt(it.rt)));
+      r.appendChild(el('span', 'v', '거래대금 ' + fmtAmt(it.amt)));
+      if (it.cap != null) r.appendChild(el('span', 'v', '시가총액 ' + fmtAmt(it.cap)));
+      box.appendChild(r);
+    });
+  }
+  if (sl.length){
+    box.appendChild(el('div', 'sub', '수급주 ' + sl.length + '종목'));
+    sl.forEach(it => {
+      const card = el('div', 'card');
+      const head = el('div', 'row');
+      head.appendChild(el('span', 'nm', it.name));
+      head.appendChild(el('span', 'v ' + ((it.rt || 0) >= 0 ? 'up' : 'down'), fmtRt(it.rt)));
+      head.appendChild(el('span', 'chip', it.route));
+      head.appendChild(el('span', 'v', '통과 ' + (it.passed || []).join(', ')));
+      card.appendChild(head);
+      ['외국인','기관','프로그램'].forEach(k => {
+        const s = (it.subj || {})[k];
+        if (!s) return;
+        card.appendChild(el('div', 'subj', k + '  순매수 ' + fmtNet(s.net) + ' · 비중 ' + fmtRatio(s.ratio) + ' · 연속 ' + s.streak + '일'));
+      });
+      box.appendChild(card);
+    });
+  }
+}
+
+document.getElementById('prev').onclick = () => { if (mi > 0) { mi--; selDay = null; document.getElementById('detail').innerHTML = ''; render(); } };
+document.getElementById('next').onclick = () => { if (mi < months.length - 1) { mi++; selDay = null; document.getElementById('detail').innerHTML = ''; render(); } };
+
+months = buildMonths();
+mi = Math.max(0, months.length - 1);
+render();
+const ks = allKeys();
+if (ks.length){ selDay = ks[ks.length - 1]; render(); renderDetail(selDay); }
+</script>
+</body></html>
