@@ -20,7 +20,9 @@
   function line(){
     var f=document.querySelector('.pane.on'), w=0;
     try{ w=f.clientWidth-f.contentDocument.documentElement.clientWidth; }catch(e){}
-    ['.brand','.tabs'].forEach(function(s){ var el=document.querySelector(s); if(el) el.style.marginRight=w>0&&w<40?w+'px':''; });
+    ['.brand','.tabs'].forEach(function(s){ var el=document.querySelector(s); if(!el) return;
+      var on=w>0&&w<40, side='max(16px,calc((100% - '+w+'px - var(--w))/2))';
+      el.style.paddingLeft=on?side:''; el.style.paddingRight=on?'calc('+side+' + '+w+'px)':''; });
   }
   window.gbToggle=function(){
     chosen=isDark()?'light':'dark';
