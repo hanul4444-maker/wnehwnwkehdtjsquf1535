@@ -9,14 +9,18 @@
 <meta name="apple-mobile-web-app-title" content="골든벳">
 <style>
 html,body{margin:0;height:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:#f5f6f8}
+body{display:flex;flex-direction:column}
+.brand,.tabs{flex:none}
 .brand{background:#1f2a44;color:#ffd43b;font-size:20px;font-weight:800;padding:12px 16px 2px;height:40px;box-sizing:border-box}
 .brand{display:flex;align-items:center;gap:9px;height:46px;padding:10px 16px 2px}
 .brand img{border-radius:7px}
-.tabs{display:flex;background:#1f2a44;position:sticky;top:0;z-index:2}
+.tabs{display:flex;background:#1f2a44}
 .tabs button{flex:1;border:0;background:transparent;color:#cfd6e4;padding:14px 0;font-size:17px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent}
 .tabs button.on{color:#fff;border-bottom-color:#fff}
-.pane{display:none;width:100%;height:calc(100% - 96px);border:0}
-.pane.on{display:block}
+.panes{position:relative;flex:1;min-height:0;overflow:hidden}
+.pane{position:absolute;top:0;left:0;width:100%;height:100%;border:0;visibility:hidden}
+.pane.on,.pane.next{visibility:visible}
+.pane.next{z-index:1;will-change:transform}
 .theme-toggle{margin-left:auto;border:1px solid #3b4a6b;background:transparent;border-radius:18px;width:40px;height:34px;font-size:17px;cursor:pointer}
 </style><script src="theme.js?v=1"></script></head>
 <body>
@@ -26,17 +30,105 @@ html,body{margin:0;height:100%;font-family:'Malgun Gothic','Apple SD Gothic Neo'
   <button id="t2" onclick="show('suka')">수급주</button>
   <button id="t3" onclick="show('cal')">달력</button>
 </div>
+<div class="panes">
 <iframe id="juju" class="pane on" src="juju.html" title="주도주"></iframe>
 <iframe id="suka" class="pane" src="suka.html" title="수급주"></iframe>
 <iframe id="cal" class="pane" src="calendar.html" title="달력"></iframe>
+</div>
 <script>
-function show(name){
-  ['juju','suka','cal'].forEach(function(n){
-    document.getElementById(n).classList.toggle('on', n===name);
-  });
-  document.getElementById('t1').classList.toggle('on', name==='juju');
-  document.getElementById('t2').classList.toggle('on', name==='suka');
-  document.getElementById('t3').classList.toggle('on', name==='cal');
+/* 책장 넘기기: 보던 화면은 칸(iframe) 안의 내용을, 옆 화면은 칸 자체를 움직여 나란히 붙인다.
+   보던 칸은 제자리에 있어야 손가락 위치가 흔들리지 않는다. 제목과 메뉴는 움직이지 않는다 */
+var PANES=['juju','suka','cal'], GAP=14, cur='juju', turn=null;
+function pane(n){ return document.getElementById(n); }
+function inside(n){ try{ return pane(n).contentDocument; }catch(e){ return null; } }
+function light(name){ PANES.forEach(function(n,i){ document.getElementById('t'+(i+1)).classList.toggle('on', n===name); }); }
+function select(name){ cur=name; PANES.forEach(function(n){ pane(n).classList.toggle('on', n===name); }); light(name); }
+function toTop(name){ try{ pane(name).contentWindow.scrollTo(0,0); }catch(e){} }
+function slide(el,x,ms){
+  if(!el) return;
+  el.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,.75,.3,1)':'none';
+  el.style.transform='translate3d('+x+'px,0,0)';
 }
+function move(x,ms){
+  slide(turn.body,x,ms);
+  if(turn.to) slide(pane(turn.to), x+turn.dir*turn.w, ms);
+}
+function begin(to,dir){
+  var d=inside(cur);
+  turn={to:to, dir:dir, body:d&&d.body, w:innerWidth+GAP};
+  if(!to) return;
+  toTop(to); move(0); pane(to).classList.add('next');
+}
+function finish(){
+  var t=turn; if(!t) return;
+  clearTimeout(t.timer); turn=null;
+  if(t.go) select(t.to);
+  if(t.body){ t.body.style.transition=''; t.body.style.transform=''; }
+  if(t.to){ pane(t.to).style.cssText=''; pane(t.to).classList.remove('next'); }
+}
+function settle(go){
+  var t=turn, ms=matchMedia('(prefers-reduced-motion:reduce)').matches?120:300;
+  t.go=go; if(go) light(t.to);
+  void document.body.offsetWidth; if(t.body) void t.body.offsetWidth;
+  move(go?-t.dir*t.w:0, ms); t.timer=setTimeout(finish, ms+30);
+}
+function show(name){
+  finish();
+  if(name===cur || !matchMedia('(pointer:coarse)').matches){ select(name); toTop(name); return; }
+  begin(name, PANES.indexOf(name)>PANES.indexOf(cur)?1:-1); settle(true);
+}
+// 표처럼 옆으로 더 볼 것이 남아 있으면 넘기지 않고 그 표를 움직이게 둔다
+function roomLeft(el,dir){
+  for(; el && el.nodeType===1; el=el.parentElement){
+    var root=el===el.ownerDocument.documentElement, more=el.scrollWidth-el.clientWidth;
+    if(more>1 && (root || /auto|scroll/.test(getComputedStyle(el).overflowX)) && (dir>0 ? el.scrollLeft<more-1 : el.scrollLeft>1)) return true;
+  }
+  return false;
+}
+function listen(win){
+  var doc=win.document;
+  if(doc.gbSwipe) return; doc.gbSwipe=true;
+  doc.addEventListener('touchmove',function(){},{passive:false}); // 아이폰이 옆으로 미는 동안 위아래 움직임을 멈출 수 있게 미리 알린다
+  doc.addEventListener('touchstart',function(e){
+    if(turn && !turn.timer){ settle(false); return; } // 미는 중에 다른 손가락이 닿으면 되돌린다
+    finish();
+    // 두 손가락 확대 중이면 밀기로 보지 않는다
+    if(e.touches.length>1 || (window.visualViewport ? visualViewport.scale : 1)>1.05) return;
+    var el=e.target, s=e.touches[0], picked=String(win.getSelection()), lock=false, trail=[[0,Date.now()]];
+    function off(){ el.removeEventListener('touchmove',on); el.removeEventListener('touchend',end); el.removeEventListener('touchcancel',end); }
+    function on(m){
+      if(m.touches.length>1){ if(!lock) off(); return; }
+      var dx=m.touches[0].clientX-s.clientX, dy=m.touches[0].clientY-s.clientY;
+      if(!lock){
+        if(Math.hypot(dx,dy)<8) return;
+        var dir=dx<0?1:-1;
+        if(Math.abs(dx)<Math.abs(dy)*1.2 || String(win.getSelection())!==picked || roomLeft(el,dir)){ off(); return; }
+        lock=true; begin(PANES[PANES.indexOf(cur)+dir], dir);
+      }
+      if(m.cancelable) m.preventDefault();
+      if(!turn || turn.timer) return;
+      trail.push([dx,Date.now()]); if(trail.length>6) trail.shift();
+      // 옆 화면이 있는 쪽으로는 손가락 그대로, 더 갈 곳이 없는 쪽으로는 조금만 따라간다
+      move(turn.to && dx*turn.dir<0 ? dx : dx*.22);
+    }
+    function end(){
+      off(); if(!lock || !turn || turn.timer) return;
+      var a=trail[trail.length-1], b=trail[0], v=Date.now()-a[1]<80 ? (a[0]-b[0])/Math.max(1,a[1]-b[1]) : 0, far=-a[0]*turn.dir;
+      settle(!!turn.to && (far>innerWidth*.25 && -v*turn.dir>-.2 || far>24 && -v*turn.dir>.3));
+    }
+    el.addEventListener('touchmove',on,{passive:false}); el.addEventListener('touchend',end); el.addEventListener('touchcancel',end);
+  },{passive:true});
+}
+listen(window);
+PANES.forEach(function(n){
+  var f=pane(n), hook=function(){ try{ if(f.contentWindow.location.href!=='about:blank') listen(f.contentWindow); }catch(e){} };
+  f.addEventListener('load',hook); hook();
+});
+// 예전 화면이 남아 있으면 새 화면을 연다. 올린 시각을 서버에 물어 지금 화면보다 새것이면 한 번만 다시 연다
+const newer=async()=>{try{
+  const r=await fetch(location.pathname+'?t='+Date.now(),{method:'HEAD',cache:'no-store'}), at=r.ok?Date.parse(r.headers.get('last-modified')):0;
+  if(at>Date.parse(document.lastModified)+1000&&new URLSearchParams(location.search).get('v')!==String(at))location.replace(location.pathname+'?v='+at);
+}catch(e){}};
+newer();document.addEventListener('visibilitychange',()=>{if(!document.hidden)newer()});
 </script>
 </body></html>
