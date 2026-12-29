@@ -28,17 +28,19 @@ body{display:flex;flex-direction:column}
 <div class="tabs">
   <button id="t1" class="on" onclick="show('juju')">주도주</button>
   <button id="t2" onclick="show('suka')">수급주</button>
-  <button id="t3" onclick="show('cal')">달력</button>
+  <button id="t3" onclick="show('pull')">눌림</button>
+  <button id="t4" onclick="show('cal')">달력</button>
 </div>
 <div class="panes">
 <iframe id="juju" class="pane on" src="juju.html" title="주도주"></iframe>
 <iframe id="suka" class="pane" src="suka.html" title="수급주"></iframe>
+<iframe id="pull" class="pane" src="pull.html" title="눌림"></iframe>
 <iframe id="cal" class="pane" src="calendar.html" title="달력"></iframe>
 </div>
 <script>
 /* 책장 넘기기: 보던 화면은 칸(iframe) 안의 내용을, 옆 화면은 칸 자체를 움직여 나란히 붙인다.
    보던 칸은 제자리에 있어야 손가락 위치가 흔들리지 않는다. 제목과 메뉴는 움직이지 않는다 */
-var PANES=['juju','suka','cal'], GAP=14, cur='juju', turn=null;
+var PANES=['juju','suka','pull','cal'], GAP=14, cur='juju', turn=null;
 function pane(n){ return document.getElementById(n); }
 function inside(n){ try{ return pane(n).contentDocument; }catch(e){ return null; } }
 function light(name){ PANES.forEach(function(n,i){ document.getElementById('t'+(i+1)).classList.toggle('on', n===name); }); }
